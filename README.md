@@ -5,9 +5,11 @@ A minimal clipboard history manager for macOS — **a single Swift file, no depe
 - 📋 Records every copied text, deduplicated, newest/most-used first.
 - Keeps at most **100** entries — least-recently-used are evicted first (LRU).
 - Persisted to `~/Library/Application Support/ClipQueue/history.json`.
-- **⌘⇧V** (Cmd+Shift+V) pops up a menu at the mouse to pick a past clip.
-  Selecting one copies it and auto-pastes into the current app.
-- Also available via the 📋 menu-bar icon (Clear History / Quit there).
+- **⌘⇧V** (Cmd+Shift+V) pops up a **fuzzy-search panel** at the mouse:
+  type to filter, ↑↓ to navigate, ↵ to pick. Selecting a clip copies it and
+  auto-pastes into the current app. Esc closes.
+- Also available via the 📋 menu-bar icon: full history list, Search…,
+  Clear History, Quit.
 - Skips clipboard content marked private by password managers
   (`org.nspasteboard.ConcealedType` / `TransientType`).
 
@@ -43,7 +45,9 @@ System Settings → General → Login Items → “+” → choose `ClipQueue.ap
 | Clipboard watch | Polls `NSPasteboard.general.changeCount` every 0.5 s |
 | History store | In-memory `[String]` in LRU order, saved as JSON (atomic write) |
 | Global hotkey | Carbon `RegisterEventHotKey` (⌘⇧V), no event tap needed |
-| Popup | `NSMenu.popUp` at the mouse location |
+| Picker | Non-activating `NSPanel` near the mouse: search field + table |
+| Fuzzy search | Case-insensitive subsequence match, scored by consecutive runs and word-start hits |
+| Menu-bar menu | `NSMenu.popUp` with the full history list |
 | Auto-paste | Synthetic ⌘V via `CGEvent` (requires Accessibility) |
 | UI | Menu-bar only (`LSUIElement`), no Dock icon |
 
