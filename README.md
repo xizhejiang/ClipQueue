@@ -51,7 +51,8 @@ System Settings → General → Login Items → “+” → choose `ClipQueue.ap
 | Auto-paste | Synthetic ⌘V via `CGEvent` (requires Accessibility) |
 | UI | Menu-bar only (`LSUIElement`), no Dock icon |
 
-More details in the [Wiki](https://github.com/xizhejiang/ClipQueue/wiki).
+More details in the [documentation](docs/README.md) (installation, usage,
+architecture, FAQ).
 
 ## Notes & limitations
 
